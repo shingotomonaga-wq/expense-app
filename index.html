@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>経費管理</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-gray-900 h-screen overflow-hidden">
+
+  <div class="flex h-screen">
+
+    <!-- 左ペイン -->
+    <div id="left-pane" class="flex-none overflow-y-auto border-r border-gray-200 bg-gray-50 flex flex-col" style="width:380px;">
+
+      <!-- ヘッダー -->
+      <div class="px-4 pt-5 pb-3 border-b border-gray-200 bg-gray-50 sticky top-0 z-10">
+        <h1 class="text-lg font-bold text-gray-800 mb-3">💼 経費管理</h1>
+
+        <!-- サマリカード -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 mb-3">
+          <div class="text-xs text-gray-500 mb-1">合計金額</div>
+          <div id="summary-total" class="text-2xl font-bold" style="color:#c15f3c;">¥0</div>
+          <div class="flex gap-3 mt-2">
+            <div>
+              <span class="badge-pending" id="summary-pending">申請中 0件</span>
+            </div>
+            <div>
+              <span class="badge-settled" id="summary-settled">精算済 0件</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 検索・新規登録 -->
+        <div class="flex gap-2">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="検索（メモ・カテゴリ）"
+            class="form-input flex-1"
+            style="padding:0.4rem 0.75rem;"
+          />
+          <button id="btn-new" class="btn-primary whitespace-nowrap" style="padding:0.4rem 0.875rem;">
+            ＋ 新規
+          </button>
+        </div>
+      </div>
+
+      <!-- 経費カードリスト -->
+      <div id="expense-list" class="flex-1 px-3 py-3">
+        <!-- JS で描画 -->
+      </div>
+    </div>
+
+    <!-- 右ペイン -->
+    <div class="flex-1 overflow-y-auto relative" id="right-pane">
+
+      <!-- 空状態 -->
+      <div id="pane-empty" class="flex flex-col items-center justify-center h-full text-gray-400">
+        <svg class="w-16 h-16 mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M9 12h6m-3-3v6M4 6h16M4 10h16M4 14h10M4 18h7"/>
+        </svg>
+        <p class="text-base font-medium">経費を選択してください</p>
+        <p class="text-sm mt-1">左のリストから経費を選ぶか、新規登録してください。</p>
+      </div>
+
+      <!-- 詳細パネル -->
+      <div id="pane-detail" class="hidden p-8 max-w-xl">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-xl font-bold text-gray-800">経費詳細</h2>
+          <div id="detail-badge"></div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 space-y-5">
+          <div>
+            <div class="detail-label">日付</div>
+            <div class="detail-value" id="detail-date"></div>
+          </div>
+          <div>
+            <div class="detail-label">カテゴリ</div>
+            <div class="detail-value" id="detail-category"></div>
+          </div>
+          <div>
+            <div class="detail-label">金額</div>
+            <div class="detail-value text-2xl font-bold" id="detail-amount" style="color:#c15f3c;"></div>
+          </div>
+          <div>
+            <div class="detail-label">メモ</div>
+            <div class="detail-value whitespace-pre-wrap" id="detail-memo"></div>
+          </div>
+          <div>
+            <div class="detail-label">登録日時</div>
+            <div class="detail-value text-sm text-gray-500" id="detail-created"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-6">
+          <button id="btn-toggle-status" class="btn-primary"></button>
+          <button id="btn-edit" class="btn-secondary">編集</button>
+          <button id="btn-delete" class="btn-danger">削除</button>
+        </div>
+      </div>
+
+      <!-- フォームパネル -->
+      <div id="pane-form" class="hidden p-8 max-w-xl">
+        <h2 class="text-xl font-bold text-gray-800 mb-6" id="form-title">新規登録</h2>
+
+        <form id="expense-form" class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 space-y-5" novalidate>
+          <div>
+            <label class="form-label" for="field-date">日付 <span class="text-red-500">*</span></label>
+            <input id="field-date" type="date" class="form-input" required />
+            <p class="text-red-500 text-xs mt-1 hidden" id="err-date">日付を入力してください。</p>
+          </div>
+
+          <div>
+            <label class="form-label" for="field-category">カテゴリ <span class="text-red-500">*</span></label>
+            <select id="field-category" class="form-input" required>
+              <option value="">選択してください</option>
+              <option value="交通費">交通費</option>
+              <option value="会議費">会議費</option>
+              <option value="接待費">接待費</option>
+              <option value="消耗品">消耗品</option>
+              <option value="通信費">通信費</option>
+              <option value="その他">その他</option>
+            </select>
+            <p class="text-red-500 text-xs mt-1 hidden" id="err-category">カテゴリを選択してください。</p>
+          </div>
+
+          <div>
+            <label class="form-label" for="field-amount">金額（円） <span class="text-red-500">*</span></label>
+            <input id="field-amount" type="number" min="1" step="1" placeholder="例: 1500" class="form-input" required />
+            <p class="text-red-500 text-xs mt-1 hidden" id="err-amount">1以上の整数を入力してください。</p>
+          </div>
+
+          <div>
+            <label class="form-label" for="field-memo">メモ</label>
+            <textarea id="field-memo" rows="3" placeholder="用途・訪問先など" class="form-input resize-none"></textarea>
+          </div>
+        </form>
+
+        <div class="flex gap-3 mt-5">
+          <button id="btn-save" class="btn-primary">保存</button>
+          <button id="btn-cancel" class="btn-secondary">キャンセル</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+body {
+  font-family: "游ゴシック", "Yu Gothic", sans-serif;
+}
+
+/* スクロールバーを細く */
+#left-pane::-webkit-scrollbar,
+#pane-detail::-webkit-scrollbar,
+#pane-form::-webkit-scrollbar {
+  width: 4px;
+}
+#left-pane::-webkit-scrollbar-track,
+#pane-detail::-webkit-scrollbar-track,
+#pane-form::-webkit-scrollbar-track {
+  background: transparent;
+}
+#left-pane::-webkit-scrollbar-thumb,
+#pane-detail::-webkit-scrollbar-thumb,
+#pane-form::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 2px;
+}
+
+.btn-primary {
+  background-color: #c15f3c;
+  color: #fff;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.15s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: #a84e2e;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  color: #374151;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.btn-secondary:hover {
+  background-color: #f9fafb;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  color: #fff;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+
+.badge-pending {
+  display: inline-block;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.badge-settled {
+  display: inline-block;
+  background-color: #d1fae5;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+}
+
+.expense-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  margin-bottom: 0.5rem;
+}
+.expense-card:hover {
+  border-color: #c15f3c;
+  box-shadow: 0 1px 3px rgba(193,95,60,0.15);
+}
+.expense-card.selected {
+  border-color: #c15f3c;
+  box-shadow: 0 0 0 2px rgba(193,95,60,0.2);
+  background-color: #fff8f6;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+.form-input:focus {
+  border-color: #c15f3c;
+  box-shadow: 0 0 0 2px rgba(193,95,60,0.15);
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.125rem;
+}
+.detail-value {
+  font-size: 0.9375rem;
+  color: #111827;
+  font-weight: 500;
+}
